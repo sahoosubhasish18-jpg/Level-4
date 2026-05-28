@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognifyz Form Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">Cognifyz</div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-button active" data-route="home">Home</button>
+        <button class="nav-button" data-route="form">Form</button>
+        <button class="nav-button" data-route="submissions">Submissions</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <section id="home" class="route active-route">
+        <div class="hero-panel">
+          <h1>Where Data Meets Intelligence</h1>
+          <p>Explore a responsive app with complex form validation, real-time previews, and smooth client-side navigation.</p>
+          <div class="feature-grid">
+            <article>
+              <h2>Smart Validation</h2>
+              <p>Password strength, email checks, age validation and terms enforcement.</p>
+            </article>
+            <article>
+              <h2>DOM Feedback</h2>
+              <p>Field updates instantly reflect in the preview card and navigation state.</p>
+            </article>
+            <article>
+              <h2>Hash Routing</h2>
+              <p>Navigate between views without full page reloads using route-aware state updates.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="form" class="route">
+        <div class="form-panel">
+          <div class="form-intro">
+            <span class="eyebrow">Form intelligence</span>
+            <h2>Create your profile securely</h2>
+            <p>Fill out the details and watch the form validate inputs and update live.</p>
+          </div>
+
+          <form id="user-form" novalidate>
+            <div class="form-row">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="fullName" type="text" placeholder="Enter your name" required />
+              <small class="hint">Your display name will appear in the preview.</small>
+              <p class="error-message" id="fullNameError"></p>
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              <p class="error-message" id="emailError"></p>
+            </div>
+
+            <div class="form-row">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" placeholder="Strong password" required />
+              <div class="strength-meter" id="strengthMeter">
+                <span>Strength</span>
+                <progress value="0" max="100"></progress>
+                <span id="strengthLabel">Too weak</span>
+              </div>
+              <p class="error-message" id="passwordError"></p>
+            </div>
+
+            <div class="form-row">
+              <label for="confirmPassword">Confirm Password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repeat password" required />
+              <p class="error-message" id="confirmPasswordError"></p>
+            </div>
+
+            <div class="form-row two-column">
+              <div>
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" min="13" max="120" placeholder="18" required />
+                <p class="error-message" id="ageError"></p>
+              </div>
+              <div>
+                <label for="role">Role</label>
+                <select id="role" name="role">
+                  <option value="Developer">Developer</option>
+                  <option value="Analyst">Analyst</option>
+                  <option value="Designer">Designer</option>
+                  <option value="Manager">Manager</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row checkbox-row">
+              <label class="checkbox-label"><input type="checkbox" id="terms" name="terms" /> I agree to the terms and privacy policy</label>
+              <p class="error-message" id="termsError"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-submit">Submit</button>
+              <button type="reset" class="btn-reset">Reset</button>
+            </div>
+          </form>
+
+          <aside class="preview-panel">
+            <h3>Live Profile Preview</h3>
+            <div class="preview-card" id="previewCard">
+              <p class="meta">Hello, <strong id="previewName">Friend</strong></p>
+              <p class="detail"><span>Role:</span> <span id="previewRole">Developer</span></p>
+              <p class="detail"><span>Email:</span> <span id="previewEmail">example@domain.com</span></p>
+              <p class="detail"><span>Age:</span> <span id="previewAge">18</span></p>
+            </div>
+            <div class="hint-box">
+              <h4>Tips</h4>
+              <p>Strong passwords include uppercase, lowercase, numbers, and special characters.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="submissions" class="route">
+        <div class="submissions-panel">
+          <h2>Submission history</h2>
+          <p class="intro-copy">Each successful form submit appends a new card with the information entered.</p>
+          <div id="submissionList" class="submission-list"></div>
+          <div class="empty-state" id="emptyState">No submissions yet. Complete the form to create one.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
